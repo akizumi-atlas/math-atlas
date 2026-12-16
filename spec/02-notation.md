@@ -24,7 +24,7 @@
 - `tools/sms.py build` 產生 `sms.sty`（LaTeX）、`sms.typ`（Typst）與樣張；`lint` 擋登錄表禁用的原始寫法。
 - `tools/survey.py` 統計三個書稿 repo 的巨集用量，產生遷移對照表 `generated/migration.md`（06「書稿巨集的待辦」）。
 
-目前收第一層（F1–F3 的邏輯、集合、函數、數系，加上微分記號 d、∂），共 80 條，全部已定。第二層（線代、分析、拓樸）從 `sym:la.*`、`sym:top.*` 開始建。這份 spec 只保留 atlas 自己的部分：章名用的 `registry/notation.yaml`（下一節）、作用域規則，以及還沒搬進登錄表的第二層約定。
+第一層（F1–F3 的邏輯、集合、函數、數系，加上微分記號 d、∂）80 條，全部已定。第二層（2026-12-17 開始）先收 21 條：線代 17 條（`sym:la.*`）、分析 2 條、拓樸 2 條。其中粗體規則的 `\cvec`、`\elem`、`\O` 是已定的，其餘照書稿現行寫法提案，待作者確認；下表標「第二層，提案」的就是這些。這份 spec 只保留 atlas 自己的部分：章名用的 `registry/notation.yaml`（下一節）、作用域規則，以及還沒搬進登錄表的第二層約定。
 
 ## 記號表 schema（`registry/notation.yaml`）
 
@@ -63,11 +63,11 @@ atlas 自己的小表，給 `tools/notation.py` 把章名渲染成 Unicode 用�
 | 補集 | 有全集時寫 \( X \setminus A \)；需要單元運算時用 `\compl{A}`（自造的 C 形字形，2026-12-16） | `sym:set.difference`、`sym:set.complement` |
 | 等價類 | \( [x] \)；\( \bar{x} \) 留給共軛與閉包 | `sym:rel.class` |
 | 微分記號 | d、∂ 都直體（`\dd`、`\pd`，2026-12-16）；偏導數分式寫 `\pderiv{f}{x}` | `sym:calc.*` |
-| 內積 | `\inner{u}{v}`，**對第一個變數線性**（照線代書） | 第二層，待建 |
-| 轉置與共軛轉置 | `\tp` 改名為語意巨集 `\transpose{}`；`^{*}` 留給伴隨，對偶映射寫 `T'` | 第二層，待建 |
-| 線性映射空間 | 線代用 \( \mathcal{L}(V,W) \)，模論用 \( \operatorname{Hom} \)，宣告為同一概念的兩個記號 | 第二層，待建 |
-| 對偶空間 | \( V^{*} \)，FA 沿用 | 第二層，待建 |
-| 粗體向量 | 依型別決定（2026-10-09），見下方「粗體規則」 | 第二層，待建 |
+| 內積 | `\inner{u}{v}`，**對第一個變數線性**（照線代書） | `sym:la.inner`（第二層，提案） |
+| 轉置與共軛轉置 | `\tp` 改名為語意巨集 `\transpose{}`；`^{*}` 留給伴隨（`\adjoint{}`），對偶映射寫 `T'`（`\dualmapof{}`） | `sym:la.transpose`、`sym:la.adjoint`、`sym:la.dual-map`（第二層，提案） |
+| 線性映射空間 | 線代用 \( \mathcal{L}(V,W) \)（`\Lin{V}{W}`），模論用 \( \operatorname{Hom} \)，宣告為同一概念的兩個記號 | `sym:la.linmaps`（第二層，提案） |
+| 對偶空間 | \( V^{*} \)（`\dual{V}`），FA 沿用 | `sym:la.dual-space`（第二層，提案） |
+| 粗體向量 | 依型別決定（2026-10-09），見下方「粗體規則」 | `sym:la.cvec`、`sym:la.elem`、`sym:la.zero-matrix`（第二層，已定） |
 | 積分 | \( \int f \, \dd\mu \) | 第二層，待建 |
 
 ### 粗體規則（2026-10-09 定案）
