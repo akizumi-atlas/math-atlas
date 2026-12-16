@@ -174,7 +174,7 @@
 
 逐巨集的對照與次數在 standard-math-symbols 的 `generated/migration.md`（`uv run tools/survey.py <放書稿 repo 的資料夾>` 重產；規則在 `migration/books.yaml`）。2026-12-17 的統計（linear-algebra `a62f5870`、foundations `f613ca9`、analysis `1ac930a`）：三個 repo 共定義 280 個巨集。
 
-- [ ] **改用 `sms.sty`**（2026-12-17）：各書 `latex/macros.tex` 裡和登錄表同名同義的巨集（`\nN`⋯`\nF`、`\powerset`、`\conj`、`\id`、`\ind`）刪掉，改載入 `sms.sty`；書稿原始碼不用動。網站版的 `build/macros.py` 要能讀 `sms.sty` 的 `\NewDocumentCommand`（目前只認 `\newcommand`、`\DeclareMathOperator`、`\def`），或由 standard-math-symbols 另外產生一份 MathJax 巨集表。
+- [ ] **改用 `sms.sty`**（2026-12-17）：各書 `latex/macros.tex` 裡和登錄表同名同義的巨集（`\nN`⋯`\nF`、`\powerset`、`\conj`、`\id`、`\ind`）刪掉，改載入 `sms.sty`；書稿原始碼不用動。網站版：standard-math-symbols 已產生 `generated/sms-mathjax.json`（2026-12-17，格式同 `build/macros.py` 的巨集表，142 個式子用 MathJax 3.2.2 排過、0 錯誤）。`build/macros.py` 的 `mathjax_macros()` 要改成依序合併 `WEB_DEFAULTS`、這份 JSON、書稿的 `macros.tex`、`WEB_OVERRIDES`；遷移期間書稿的同名巨集會蓋掉登錄表，各書目前有 10–12 個內容不同的同名巨集，就是下兩項要處理的。
 - [ ] **排版會變的同名巨集**：`\abs`、`\card`、`\floor`、`\ceil` 從 `\left…\right` 改成固定大小的 `\lvert…\rvert`（foundations 約 4,300 處、analysis 196 處），裡面有分式或大運算子的要改寫成明確大小；`\dd` 加上運算子間距（線代書 196 處），`\,dx` 的手動空白要拿掉。
 - [ ] **刪掉沒用到、會和登錄表衝突的定義**：`\pd`（書稿是兩參數的 ∂f/∂x，登錄表是單獨的直體 ∂；偏導數分式改叫 `\pderiv`）、`\diff`、`\defeq`（stackrel def）、`\pdd`、`\tdd`、`\ip`、`\hc`。三本書稿原始碼都沒用到。
 - [ ] **登錄表禁用的原始寫法**（`sms.py lint`）：`\Rightarrow`／`\implies` → `\imp`（線代書 575、foundations 371、analysis 23），`\iff`／`\Leftrightarrow` → `\eqv`（線代書 152、foundations 237），`\varnothing` → `\emptyset`（線代書 110），`\subset` → `\subseteq` 或 `\subsetneq`（線代書 31，多半是旗，要逐處判斷），`\partial` → `\pd`（線代書 9），`\Re` → `\realpart`（線代書 3）。前兩項可機械替換，但箭頭會變長（⇒ → ⟹），重排後要抽看。
