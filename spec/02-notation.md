@@ -13,11 +13,22 @@
 - 每個符號都能 hover，顯示它的定義在哪一章；
 - 告訴讀者其他書怎麼寫同一個東西。
 
-現況：線代書的 `latex/macros.tex` 混用兩種巨集。`\inner` 是語意型；`\tp`、`\sA`、`\T` 是表現型。遷移時需要一張對照表，見 06。
+現況：線代書的 `latex/macros.tex` 混用兩種巨集。`\inner` 是語意型；`\tp`、`\sA`、`\T` 是表現型。遷移對照表見下方「記號登錄表」與 06。
+
+## 記號登錄表（standard-math-symbols，2026-12-16 起）
+
+全套的記號約定搬到獨立的 repo `standard-math-symbols`（本機 `~/w/standard-math-symbols`，尚未推上 GitHub），不再寫在這份 spec 裡：
+
+- `registry/*.yaml`：每個記號一條，id 沿用本節的 `sym:` 格式（加上領域前綴，例如 `sym:num.N`、`sym:set.empty`），附決策日期、不採用的寫法與理由。
+- `PRINCIPLES.md`：選記號的原則 P1–P12 與巨集命名規則 N1–N5。N5（2026-12-17）：書稿已經在用、意思相同的巨集沿用原名（`\nN`、`\ind`、`\conj`）；同名不同義的以登錄表為準。
+- `tools/sms.py build` 產生 `sms.sty`（LaTeX）、`sms.typ`（Typst）與樣張；`lint` 擋登錄表禁用的原始寫法。
+- `tools/survey.py` 統計三個書稿 repo 的巨集用量，產生遷移對照表 `generated/migration.md`（06「書稿巨集的待辦」）。
+
+目前收第一層（F1–F3 的邏輯、集合、函數、數系，加上微分記號 d、∂），共 80 條，全部已定。第二層（線代、分析、拓樸）從 `sym:la.*`、`sym:top.*` 開始建。這份 spec 只保留 atlas 自己的部分：章名用的 `registry/notation.yaml`（下一節）、作用域規則，以及還沒搬進登錄表的第二層約定。
 
 ## 記號表 schema（`registry/notation.yaml`）
 
-2026-10-10 建立，目前只收章名用到的記號（數系巨集，以及 Lᵖ、ℓᵖ、C(K)、C₀(X)、H¹₀、Aₙ 六個新巨集，2026-10-10 確認，status: confirmed）。另加一個 `unicode` 欄：純文字輸出（章名、hover、Mermaid）用的字形。
+atlas 自己的小表，給 `tools/notation.py` 把章名渲染成 Unicode 用；巨集名稱必須和 standard-math-symbols 的登錄表一致（N5 之後，數系巨集兩邊都是 `\nN`、`\nR`⋯）。2026-10-10 建立，目前只收章名用到的記號（數系巨集，以及 Lᵖ、ℓᵖ、C(K)、C₀(X)、H¹₀、Aₙ 六個新巨集，2026-10-10 確認，status: confirmed）。另加一個 `unicode` 欄：純文字輸出（章名、hover、Mermaid）用的字形。
 
 ```yaml
 - id: sym:inner
@@ -37,21 +48,27 @@
 - 每冊開頭由 build 自動產生「本冊沿用的記號」表。
 - 同一字形在重疊作用域裡有兩種語意時，build 報錯，除非記號表明文宣告這個重載和各自的作用域。例如 $(a,b)$ 可以是開區間、有序對或 gcd。
 
-## 現況與待拍板的約定
+## 約定的現況
 
-兩本現有書稿的記號表是 `linear-algebra/authoring/NOTATION.md` 與 `analysis-book/authoring/NOTATION.md`。下表先列它們的現況，再給全套的約定。標「**已定**」的是定案；其餘仍是提案，待作者確認。一旦拍板，之後要改就必須走 04 的「約定變更治理」流程。
+兩本書稿各自的記號表是 `linear-algebra/authoring/NOTATION.md` 與 `foundations/authoring/NOTATION.md`（F1–F3；`analysis/authoring/NOTATION.md` 是拆 repo 前的舊版）。原本列在這裡的約定已搬進登錄表，下表只記去向；一旦拍板，之後要改就必須走 04 的「約定變更治理」流程。
 
-| 項目 | linear-algebra | analysis-book | 全套提案 |
-|---|---|---|---|
-| ℕ 是否含 0 | **含 0** | **不含 0**；ℕ₀ 只用在 Part 0 的建構路線 | **已定（2026-10-09）：含 0。** 正整數寫 $\mathbb{Z}_{>0}$。理由：F3.1 用 von Neumann 建構（$0 = \varnothing$），線代書與 mathlib 都含 0。analysis-book 要改寫，見 06 |
-| 子集合 | — | `\subseteq`／`\subsetneq`，禁用裸 `\subset` | 照 analysis-book，全套禁用裸 `\subset` |
-| 內積 | `\inner{u}{v}`，**對第一個變數線性** | 用到時沿用線代書 | 照線代書 |
-| 轉置與共軛轉置 | `\tp`（`^{\top}`）、`^{*}`；對偶映射寫 `T'`，星號留給伴隨 | — | 照線代書；`\tp` 改名為語意巨集 `\transpose{}` |
-| 粗體向量 | 一律粗體（`\v`、`\u`、`\x` 為 `\mathbf`） | **不加粗**（同一個字母會在 ℝ、ℝⁿ 與函數空間之間移動） | **已定（2026-10-09）：依型別決定**，見下方「粗體規則」 |
-| 線性映射空間 | `\cL(V,W)`（$\mathcal{L}$）；第 23 章另用 $\operatorname{Hom}_A$ | — | 線代用 $\mathcal{L}$，模論用 $\operatorname{Hom}$，宣告為同一概念的兩個記號 |
-| 對偶空間 | $V^{*}$；泛函用希臘字母 | — | $V^{*}$，FA 沿用 |
-| 等價類 | — | 待查 | $[x]$；$\bar{x}$ 留給共軛與閉包 |
-| 積分 | — | 待查 | $\int f \, d\mu$ |
+| 項目 | 決定 | 登錄表 |
+|---|---|---|
+| ℕ 是否含 0 | 含 0（2026-10-09）。正整數寫 \( \mathbb{Z}_{>0} \) | `sym:num.N`、`sym:num.Zpos` |
+| 子集合 | `\subseteq`／`\subsetneq`，禁用裸 `\subset` | `sym:set.subseteq`、`sym:set.subsetneq` |
+| 空集合 | `\emptyset`（2026-12-17，照 foundations；禁用 `\varnothing`） | `sym:set.empty` |
+| 序 | 數用 ≤；一般偏序用 ≼（`\preceq`，2026-12-17，照 foundations） | `sym:order.le`、`sym:order.partial` |
+| 代入 | \( \varphi[t/x] \)（2026-12-17，照 foundations） | `sym:logic.subst` |
+| 有界量詞 | \( \forall x \in A \; \varphi \)，不加逗號（2026-12-17，照 foundations） | `sym:logic.forall` |
+| 補集 | 有全集時寫 \( X \setminus A \)；需要單元運算時用 `\compl{A}`（自造的 C 形字形，2026-12-16） | `sym:set.difference`、`sym:set.complement` |
+| 等價類 | \( [x] \)；\( \bar{x} \) 留給共軛與閉包 | `sym:rel.class` |
+| 微分記號 | d、∂ 都直體（`\dd`、`\pd`，2026-12-16）；偏導數分式寫 `\pderiv{f}{x}` | `sym:calc.*` |
+| 內積 | `\inner{u}{v}`，**對第一個變數線性**（照線代書） | 第二層，待建 |
+| 轉置與共軛轉置 | `\tp` 改名為語意巨集 `\transpose{}`；`^{*}` 留給伴隨，對偶映射寫 `T'` | 第二層，待建 |
+| 線性映射空間 | 線代用 \( \mathcal{L}(V,W) \)，模論用 \( \operatorname{Hom} \)，宣告為同一概念的兩個記號 | 第二層，待建 |
+| 對偶空間 | \( V^{*} \)，FA 沿用 | 第二層，待建 |
+| 粗體向量 | 依型別決定（2026-10-09），見下方「粗體規則」 | 第二層，待建 |
+| 積分 | \( \int f \, \dd\mu \) | 第二層，待建 |
 
 ### 粗體規則（2026-10-09 定案）
 
