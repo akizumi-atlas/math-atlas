@@ -5,7 +5,7 @@
 作者和 AI 都只寫**語意巨集**，不寫字形：
 
 - 寫 `\inner{u}{v}`，不寫 `\langle u, v \rangle`。
-- 寫 `\transpose{A}`，不寫 `A^{\top}`。
+- 寫 `A\tp`，不寫 `A^{\top}`。
 
 渲染器因此知道每個符號代表什麼，可以：
 
@@ -62,10 +62,12 @@ atlas 自己的小表，給 `tools/notation.py` 把章名渲染成 Unicode 用�
 | 有界量詞 | \( \forall x \in A \; \varphi \)，不加逗號（2026-12-17，照 foundations） | `sym:logic.forall` |
 | 補集 | 有全集時寫 \( X \setminus A \)；需要單元運算時用 `\compl{A}`（自造的 C 形字形，2026-12-16） | `sym:set.difference`、`sym:set.complement` |
 | 等價類 | \( [x] \)；\( \bar{x} \) 留給共軛與閉包 | `sym:rel.class` |
+| 絕對值、範數 | 固定大小的 \( \lvert x \rvert \)、\( \lVert v \rVert \)（2026-12-17 定案），需要時手動放大 | `sym:num.abs`、`sym:la.norm`（已定） |
+| 閉包 | \( \overline{A} \)，巨集 `\clos{A}`（2026-12-17 定案；書稿的 `\closure` 和 unicode-math 撞名） | `sym:top.closure`（已定） |
 | 微分記號 | d、∂ 都直體（`\dd`、`\pd`，2026-12-16）；偏導數分式寫 `\pderiv{f}{x}` | `sym:calc.*` |
 | 內積 | `\inner{u}{v}`，**對第一個變數線性**（照線代書） | `sym:la.inner`（第二層，提案） |
-| 轉置與共軛轉置 | `\tp` 改名為語意巨集 `\transpose{}`；`^{*}` 留給伴隨（`\adjoint{}`），對偶映射寫 `T'`（`\dualmapof{}`） | `sym:la.transpose`、`sym:la.adjoint`、`sym:la.dual-map`（第二層，提案） |
-| 線性映射空間 | 線代用 \( \mathcal{L}(V,W) \)（`\Lin{V}{W}`），模論用 \( \operatorname{Hom} \)，宣告為同一概念的兩個記號 | `sym:la.linmaps`（第二層，提案） |
+| 轉置與共軛轉置 | 轉置維持線代書的後綴 `\tp`（2026-12-17 定案，不改成 `\transpose{A}`）；`^{*}` 留給伴隨（`\adjoint{}`），對偶映射寫 `T'`（`\dualmapof{}`） | `sym:la.transpose`（已定）、`sym:la.adjoint`、`sym:la.dual-map`（第二層，提案） |
+| 線性映射空間 | 線代用 \( \mathcal{L}(V,W) \)，寫語意巨集 `\Lin{V}{W}`（2026-12-17 定案，取代 `\cL(V,W)`）；模論用 \( \operatorname{Hom} \)，宣告為同一概念的兩個記號 | `sym:la.linmaps`（已定） |
 | 對偶空間 | \( V^{*} \)（`\dual{V}`），FA 沿用 | `sym:la.dual-space`（第二層，提案） |
 | 粗體向量 | 依型別決定（2026-10-09），見下方「粗體規則」 | `sym:la.cvec`、`sym:la.elem`、`sym:la.zero-matrix`（第二層，已定） |
 | 積分 | \( \int f \, \dd\mu \) | 第二層，待建 |

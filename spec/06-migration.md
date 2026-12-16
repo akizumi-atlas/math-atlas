@@ -178,6 +178,7 @@
 - [ ] **排版會變的同名巨集**：`\abs`、`\card`、`\floor`、`\ceil` 從 `\left…\right` 改成固定大小的 `\lvert…\rvert`（foundations 約 4,300 處、analysis 196 處），裡面有分式或大運算子的要改寫成明確大小；`\dd` 加上運算子間距（線代書 196 處），`\,dx` 的手動空白要拿掉。
 - [ ] **刪掉沒用到、會和登錄表衝突的定義**：`\pd`（書稿是兩參數的 ∂f/∂x，登錄表是單獨的直體 ∂；偏導數分式改叫 `\pderiv`）、`\diff`、`\defeq`（stackrel def）、`\pdd`、`\tdd`、`\ip`、`\hc`。三本書稿原始碼都沒用到。
 - [ ] **登錄表禁用的原始寫法**（`sms.py lint`）：`\Rightarrow`／`\implies` → `\imp`（線代書 575、foundations 371、analysis 23），`\iff`／`\Leftrightarrow` → `\eqv`（線代書 152、foundations 237），`\varnothing` → `\emptyset`（線代書 110），`\subset` → `\subseteq` 或 `\subsetneq`（線代書 31，多半是旗，要逐處判斷），`\partial` → `\pd`（線代書 9），`\Re` → `\realpart`（線代書 3）。前兩項可機械替換，但箭頭會變長（⇒ → ⟹），重排後要抽看。
+- [ ] **第二層的改寫**（2026-12-17 定案）：線代書的 `\cL(V,W)` 改寫成 `\Lin{V}{W}`（約 645 處 `\cL`，要排除不是線性映射空間的用法）；`\closure` 改名 `\clos`（23 處）；`\norm` 改成固定大小，和 `\abs` 一起抽看（線代書 5,940、foundations 1,067 處）。轉置維持後綴 `\tp`，不改寫。
 - [ ] 選做（排出來一樣）：邏輯連接詞的 `\wedge`、`\vee`、`\neg` 換成 `\land`、`\lor`、`\lnot`（foundations 約 1.2 萬處，只換 fd1 邏輯的部分）；`\nZ/n\nZ` 換成 `\Zmod{n}`。
 
 - [ ] **新增六個語意巨集**（2026-10-10 確認，`registry/notation.yaml` 中 status 為 confirmed 的條目）：`\Lp{p}`、`\ellp{p}`、`\Cont{K}`、`\Cz{X}`、`\Hz{1}`、`\AltGroup{n}`。寫到用得上的章之前，加進該書的 `latex/macros.tex`（網站版由 `build/macros.py` 讀同一檔）。analysis-book 的 `\Alt` 是交錯形式的運算子，不要和 `\AltGroup` 混用。
